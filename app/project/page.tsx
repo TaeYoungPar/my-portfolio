@@ -2,11 +2,11 @@
 
 import { motion } from "framer-motion";
 import { fadeIn } from "@/variants";
-import WorkSlider from "../components/WorkSlider";
+import ProjectGrid from "../components/ProjectGrid";
 const Work = () => {
   return (
-    <div className="w-full h-screen flex flex-col items-center justify-center">
-      <div className="flex flex-col items-center xl:flex-row container mx-auto ">
+    <div className="h-dvh overflow-y-auto">
+      <div className="container mx-auto flex min-h-full flex-col items-center justify-center gap-6 px-5 pt-28 pb-12 xl:flex-row xl:gap-10 xl:pt-32">
         <div className="text-center flex flex-col justify-center  xl:text-left h-full">
           <motion.h1
             variants={fadeIn("down", 0.2)}
@@ -22,12 +22,11 @@ const Work = () => {
             initial="hidden"
             animate="show"
             exit="hidden"
-            className="max-w-sm xl:max-w-[420px] mx-auto xl:mx-0 mb-10 xl:mb-16"
+            className="mx-auto max-w-sm xl:mx-0 xl:max-w-[420px]"
           >
-            프론트엔드 개발에서 사용되는 프로그래밍 언어를 통해 시각적으로
-            매력적이고 상호작용성 있는 웹 어플리케이션을 구현하는 것이 제
-            즐거움입니다. 오류와 문제에 직면하더라도 극복하며 성취감을 느끼며,
-            이러한 과정에서 개발의 흥미를 더욱 높이고 있습니다.
+            스토리 생성 도구, 운동 센터 정보 플랫폼, 개발 커뮤니티를
+            만들었습니다. 프로젝트를 선택하면 주요 기능과 제가 맡은 작업을 볼
+            수 있습니다.
           </motion.p>
         </div>
         <motion.div
@@ -35,9 +34,9 @@ const Work = () => {
           initial="hidden"
           animate="show"
           exit="hidden"
-          className="w-full lg:max-w-[55%] lg:ml-10"
+          className="w-full max-w-[640px] xl:max-w-[55%]"
         >
-          <WorkSlider />
+          <ProjectGrid />
         </motion.div>
       </div>
     </div>
