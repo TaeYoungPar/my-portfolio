@@ -23,7 +23,7 @@ const skills = [
     contents: "Supabase Auth & Edge Functions, PocketBase",
   },
   {
-    img: "thumb.png",
+    emoji: "💌",
     title: "Forms & Email",
     contents: "React Hook Form, EmailJS, Nodemailer",
   },
