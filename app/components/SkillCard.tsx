@@ -2,34 +2,29 @@ import Image from "next/image";
 
 type SkillCardProps = {
   title: string;
-  contents: string;
+  contents: string[];
 } & ({ img: string; emoji?: never } | { img?: never; emoji: string });
 
-const iconSize = "h-5 w-5 sm:mb-2 sm:h-[50px] sm:w-[50px] lg:mb-3";
-
-const SkillCard = ({ img, emoji, title, contents }: SkillCardProps) => {
-  return (
-    <div className=" border-amber-400 border-4 rounded-2xl flex flex-col items-center p-3 sm:p-4 md:p-5  hover:scale-105 transition-all duration-300 ease-in-out max-h-80 w-full text-white ">
+const SkillCard = ({ img, emoji, title, contents }: SkillCardProps) => (
+  <section className="rounded-2xl border border-white/15 bg-slate-950/25 p-5 sm:p-6">
+    <h2 className="mb-4 flex items-center gap-3 text-base font-semibold text-white">
       {img ? (
-        <Image
-          src={`/images/${img}`}
-          alt=""
-          height={50}
-          width={50}
-          className={iconSize}
-        />
+        <Image src={`/images/${img}`} alt="" width={24} height={24} />
       ) : (
-        <span
-          aria-hidden="true"
-          className={`${iconSize} grid place-items-center text-base leading-none sm:text-4xl`}
-        >
+        <span aria-hidden="true" className="grid size-6 place-items-center text-xl leading-none">
           {emoji}
         </span>
       )}
-      <span className=" sm:font-bold sm:text-lg sm:mb-2 lg:mb-3">{title}</span>
-      <span className=" sm:font-bold sm:text-lg">{contents}</span>
-    </div>
-  );
-};
+      {title}
+    </h2>
+    <ul className="flex flex-wrap gap-2">
+      {contents.map((skill) => (
+        <li key={skill} className="rounded-lg bg-white/10 px-3 py-1.5 text-sm leading-5 text-white/95">
+          {skill}
+        </li>
+      ))}
+    </ul>
+  </section>
+);
 
 export default SkillCard;
