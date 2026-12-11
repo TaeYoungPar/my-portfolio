@@ -8,85 +8,27 @@ const Project1 = () => {
     navigate.back();
   };
   return (
-    <div className="flex flex-col items-center justify-center overflow-auto">
-      <div className="h-screen w-full ">
-        <div className="pt-40 pb-28 container mx-auto">
-          <h2 className="h2">FITFOLIO</h2>
+    <main className="h-dvh overflow-y-auto">
+      <article className="mx-auto max-w-[800px] px-6 pt-28 pb-28 sm:px-8 xl:pt-36 xl:pb-16">
+        <h1 className="h2">FITFOLIO</h1>
+        <p className="mb-6 max-w-prose text-base break-keep text-white/90 sm:text-lg">
+          운동 센터의 가격과 시설 정보를 찾아보고 운동 경험을 공유하는 플랫폼입니다.
+        </p>
 
-          <span className="font-bold text-xl">[홈페이지]</span>
-          <div className="flex gap-x-4  text-lg mb-10">
-            <span>FITFOLIO</span>
-            <Link
-              href={"http://fitfolio1.s3-website.ap-northeast-2.amazonaws.com/"}
-              className="  text-blue-300  hover:text-blue-500"
-            >
-              바로가기
-            </Link>
-          </div>
+        <span className="font-bold text-xl">[홈페이지]</span>
+        <div className="flex gap-x-4  text-lg mb-10">
+          <span>FITFOLIO</span>
+          <Link
+            href={"http://fitfolio1.s3-website.ap-northeast-2.amazonaws.com/"}
+            className="  text-blue-300  hover:text-blue-500"
+          >
+            바로가기
+          </Link>
+        </div>
 
-          <div>
-            <span className=" font-bold text-xl">[프로젝트 개요] </span>
-            <p className=" max-w-[70vw] mt-5 ">
-              운동 센터를 찾을 때 가격 정보가 없어 직접 연락을 해야 하는 경우가
-              많으셨죠? 실제로 가격 표시가 의무화되어 있음에도 불구하고, 많은
-              곳에서 가격 정보를 제공하지 않아 운동을 시작하려는 분들이 어려움을
-              겪고 있습니다. 저희 프로젝트는 이러한 문제점을 해결하기 위해
-              탄생했습니다. 또한 운동하는 사람들끼리 정보를 공유하고 커뮤니티를
-              형성하는 공간을 마련해, 함께 운동하는 즐거움과 동기부여도 얻을 수
-              있습니다. 한 플랫폼에서 운동 센터의 정보를 확인하며, 동시에
-              운동하는 사람들과 소통하고 교류할 수 있는 공간을 제공합니다. 이를
-              통해 더 쉽고 빠르게 운동을 시작하실 수 있게 도와드리고자 합니다.
-            </p>
-          </div>
-          <div className="my-10">
-            <span className="font-bold text-xl">[주요 기능]</span>
-            <ol>
-              <li className="font-bold text-lg mt-5 list-decimal list-inside mb-3">
-                개인 및 기업 SNS 기능
-              </li>
-              <ul className="list-disc list-inside text-white/60">
-                <li>
-                  사용자 및 기업 회원은 운동 관련 콘텐츠를 피드에 게시할 수
-                  있습니다.
-                </li>
-                <li>
-                  게시글에는 사진, 글, 태그, 댓글, 좋아요 등이 포함됩니다.
-                </li>
-                <li>
-                  다른 사용자의 피드를 탐색하고 좋아요를 표시하거나 댓글을
-                  작성할 수 있습니다.
-                </li>
-              </ul>
-              <li className="font-bold text-lg mt-5 list-decimal list-inside mb-3">
-                태그 및 상품 정보
-              </li>
-              <ul className="list-disc list-inside text-white/60">
-                <li>
-                  사용자는 게시물에 태그를 고르거나 임의로 등록할 수 있습니다.
-                </li>
-                <li>
-                  사용자는 게시물에 원하는 상품의 정보, 가격, 사이즈 등을 태그로
-                  추가할 수 있습니다.
-                </li>
-              </ul>
-              <li className="font-bold text-lg mt-5 list-decimal list-inside mb-3">
-                검색 및 검색 필터
-              </li>
-              <ul className="list-disc list-inside text-white/60">
-                <li>
-                  사용자는 ID(닉네임) 및 연관 태그를 사용하여 다른 사용자의
-                  게시물을 검색할 수 있습니다.
-                </li>
-                <li>
-                  검색 결과를 필터링하여 특정 지역, 운동 종목 또는 기업을 찾을
-                  수 있습니다.
-                </li>
-              </ul>
-            </ol>
-          </div>
-
-          <span className=" font-bold text-xl">[담당 및 구현] </span>
-          <ul className="list-disc list-inside mt-5 text-white/60">
+        <section className="rounded-2xl border border-sky-200/30 bg-slate-950/30 p-5 sm:p-6">
+          <h2 className="mb-2 text-xl font-semibold">담당 및 구현</h2>
+          <ul className="list-disc list-inside mt-3 space-y-2 text-white/85">
             <li>
               메인페이지, 마이페이지, 팔로우&팔로워 페이지의{" "}
               <b className="text-white">
@@ -125,21 +67,74 @@ const Project1 = () => {
               를 했습니다.
             </li>
           </ul>
+        </section>
 
-          <div className="relative mt-5">
-            <button
-              onClick={handleGoBack}
-              className="btn rounded-full border border-white/50 w-[170px] px-8 transition-all duration-300 flex items-center justify-center overflow-hidden hover:border-accent group"
-            >
-              <span className="group-hover:-translate-y-[120%] group-hover:opacity-0 transition-all duration-500">
-                돌아가기
-              </span>
-              <BsArrowLeft className="-translate-y-[120%] opacity-0 group-hover:flex  group-hover:-translate-y-0  group-hover:opacity-100 transition-all duration-300 absolute text-[22px]" />
-            </button>
-          </div>
+        <section className="mt-8">
+          <h2 className="text-xl font-semibold">주요 기능</h2>
+          <ul>
+            <li className="mt-5">
+              <h3 className="font-bold text-lg mb-3">
+                개인 및 기업 SNS 기능
+              </h3>
+              <ul className="list-disc list-inside text-white/85">
+                <li>
+                  사용자 및 기업 회원은 운동 관련 콘텐츠를 피드에 게시할 수
+                  있습니다.
+                </li>
+                <li>
+                  게시글에는 사진, 글, 태그, 댓글, 좋아요 등이 포함됩니다.
+                </li>
+                <li>
+                  다른 사용자의 피드를 탐색하고 좋아요를 표시하거나 댓글을
+                  작성할 수 있습니다.
+                </li>
+              </ul>
+            </li>
+            <li className="mt-5">
+              <h3 className="font-bold text-lg mb-3">
+                태그 및 상품 정보
+              </h3>
+              <ul className="list-disc list-inside text-white/85">
+                <li>
+                  사용자는 게시물에 태그를 고르거나 임의로 등록할 수 있습니다.
+                </li>
+                <li>
+                  사용자는 게시물에 원하는 상품의 정보, 가격, 사이즈 등을 태그로
+                  추가할 수 있습니다.
+                </li>
+              </ul>
+            </li>
+            <li className="mt-5">
+              <h3 className="font-bold text-lg mb-3">
+                검색 및 검색 필터
+              </h3>
+              <ul className="list-disc list-inside text-white/85">
+                <li>
+                  사용자는 ID(닉네임) 및 연관 태그를 사용하여 다른 사용자의
+                  게시물을 검색할 수 있습니다.
+                </li>
+                <li>
+                  검색 결과를 필터링하여 특정 지역, 운동 종목 또는 기업을 찾을
+                  수 있습니다.
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </section>
+
+        <div className="relative mt-5">
+          <button
+            onClick={handleGoBack}
+            className="btn rounded-full border border-white/50 w-[170px] px-8 transition-all duration-300 flex items-center justify-center overflow-hidden hover:border-accent group"
+          >
+            <span className="group-hover:-translate-y-[120%] group-hover:opacity-0 transition-all duration-500">
+              돌아가기
+            </span>
+            <BsArrowLeft className="-translate-y-[120%] opacity-0 group-hover:flex  group-hover:-translate-y-0  group-hover:opacity-100 transition-all duration-300 absolute text-[22px]" />
+          </button>
         </div>
-      </div>
-    </div>
+      </article>
+    </main>
   );
 };
 
