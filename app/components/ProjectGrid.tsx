@@ -2,25 +2,15 @@ import { BsArrowRight } from "react-icons/bs";
 import Image from "next/image";
 import Link from "next/link";
 
-const projects = [
-  {
-    title: "반쪽그림",
-    href: "/project/4",
-    image: "/images/half-drawing-character.webp",
-    containImage: true,
-  },
-  { title: "쇼츠메이커", href: "/project/1", image: "/images/thumb.png" },
-  { title: "FITFOLIO", href: "/project/2", image: "/images/fit.PNG" },
-  { title: "SFACLOG", href: "/project/3", image: "/images/sfac.PNG" },
-];
+import { projects } from "../project/projects";
 
 const ProjectGrid = () => {
   return (
     <div className="grid grid-cols-2 gap-4">
-      {projects.map(({ title, href, image, containImage }) => (
+      {projects.map(({ id, title, image, containImage }) => (
         <Link
-          key={href}
-          href={href}
+          key={id}
+          href={`/project/${id}`}
           className="group flex aspect-[3/2] flex-col overflow-hidden rounded-lg bg-slate-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
         >
           <div className={`relative min-h-0 flex-1 overflow-hidden ${containImage ? "bg-[#f7edf9]" : ""}`}>
