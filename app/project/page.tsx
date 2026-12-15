@@ -5,8 +5,8 @@ import { fadeIn } from "@/variants";
 import ProjectGrid from "../components/ProjectGrid";
 const Work = () => {
   return (
-    <div className="h-dvh overflow-y-auto">
-      <div className="container mx-auto flex min-h-full flex-col items-center justify-center gap-6 px-5 pt-28 pb-12 xl:flex-row xl:gap-10 xl:pt-32">
+    <div className="h-dvh overflow-y-auto scroll-pb-[var(--mobile-nav-height)] xl:scroll-pb-0">
+      <div className="container mx-auto flex min-h-full flex-col items-center justify-center gap-6 px-5 pt-28 pb-[var(--mobile-page-bottom)] xl:pb-12 xl:flex-row xl:gap-10 xl:pt-32">
         <div className="text-center flex flex-col justify-center  xl:text-left h-full">
           <motion.h1
             variants={fadeIn("down", 0.2)}

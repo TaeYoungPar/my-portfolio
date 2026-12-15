@@ -1,9 +1,9 @@
 "use client";
 import { motion } from "framer-motion";
 import { fadeIn } from "@/variants";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { BsArrowRight } from "react-icons/bs";
-import { useForm, SubmitHandler } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import emailjs from "@emailjs/browser";
 import Modal from "react-modal";
 
@@ -22,43 +22,41 @@ const Contact = () => {
   } = useForm<FormData>();
 
   const [modalIsOpen, setModalIsOpen] = useState<boolean>(false);
-  const showModal = () => {
-    setModalIsOpen(!modalIsOpen);
-  };
+  const closeModal = () => setModalIsOpen(false);
 
   const customStyles = {
     overlay: {
       backgroundColor: "rgba(0, 0, 0, 0.6)",
+      zIndex: 60,
+      display: "grid",
+      placeItems: "center",
+      padding: "1rem",
     },
   };
 
-  const form = useRef<HTMLFormElement>(null);
-
-  const sendEmail: SubmitHandler<FormData> = (data) => {
-    if (form.current) {
-      emailjs
-        .sendForm(
-          process.env.NEXT_PUBLIC_SERVICE_ID as string,
-          process.env.NEXT_PUBLIC_TEMPLATE_ID as string,
-          form.current,
-          process.env.NEXT_PUBLIC_PUBLIC_KEY as string
-        )
-        .then(
-          (result) => {
-            setModalIsOpen(true);
-            form.current?.reset();
-          },
-          (error) => {
-            console.log(error.text);
-            alert("이메일이 전송이 실패되었습니다.");
-          }
-        );
-    }
+  const sendEmail = (form: HTMLFormElement) => {
+    emailjs
+      .sendForm(
+        process.env.NEXT_PUBLIC_SERVICE_ID as string,
+        process.env.NEXT_PUBLIC_TEMPLATE_ID as string,
+        form,
+        process.env.NEXT_PUBLIC_PUBLIC_KEY as string
+      )
+      .then(
+        () => {
+          setModalIsOpen(true);
+          form.reset();
+        },
+        (error) => {
+          console.log(error.text);
+          alert("이메일이 전송이 실패되었습니다.");
+        }
+      );
   };
 
   return (
-    <div className="h-full">
-      <div className="container mx-auto py-32 text-center xl:text-left flex items-center justify-center h-full">
+    <main className="h-dvh overflow-y-auto scroll-pb-[var(--mobile-nav-height)] xl:scroll-pb-0">
+      <div className="container mx-auto flex min-h-full items-center justify-center pt-28 pb-[var(--mobile-page-bottom)] text-center xl:pt-32 xl:pb-12 xl:text-left">
         <motion.div
           variants={fadeIn("down", 0.3)}
           initial="hidden"
@@ -66,16 +64,20 @@ const Contact = () => {
           exit="hidden"
           className="flex flex-col w-full max-w-[700px]"
         >
-          <h2 className="h2 text-center mb-12">Contact</h2>
+          <h1 className="h2 mb-8 text-center">Contact</h1>
           <form
-            ref={form}
-            onSubmit={handleSubmit(sendEmail)}
+            onSubmit={(event) => {
+              const form = event.currentTarget;
+              void handleSubmit(() => sendEmail(form))(event);
+            }}
             className="flex-1 flex flex-col items-center xl:items-start gap-6 w-full mx-auto"
           >
-            <div className="flex gap-x-6 w-full">
+            <div className="grid w-full gap-6 sm:grid-cols-2">
               <div className="w-full text-start">
                 <input
                   type="text"
+                  aria-label="이름"
+                  autoComplete="name"
                   placeholder="이름"
                   className={`input ${errors.user_name && "mb-2"}`}
                   {...register("user_name", { required: true })}
@@ -85,6 +87,9 @@ const Contact = () => {
               <div className="w-full  text-start">
                 <input
                   type="text"
+                  aria-label="이메일"
+                  inputMode="email"
+                  autoComplete="email"
                   placeholder="이메일"
                   className={`input ${errors.user_email && "mb-2"}`}
                   {...register("user_email", { required: true })}
@@ -94,11 +99,13 @@ const Contact = () => {
             </div>
             <input
               type="text"
+              aria-label="제목"
               placeholder="제목"
               className="input"
               {...register("title")}
             />
             <textarea
+              aria-label="내용"
               placeholder="내용"
               className="textarea"
               {...register("message")}
@@ -119,17 +126,16 @@ const Contact = () => {
             isOpen={true}
             ariaHideApp={false}
             style={customStyles}
-            onRequestClose={() => setModalIsOpen(false)}
-            className="w-[50%] h-[58vh] mt-[10%] m-auto bg-white text-black text-lg rounded-[10px]  flex flex-col items-center justify-center "
+            onRequestClose={closeModal}
+            contentLabel="이메일 전송 완료"
+            className="max-h-full w-full max-w-md overflow-y-auto rounded-[10px] bg-white p-6 text-center text-black"
           >
-            <h1 className="flex justify-center h-[20%]  items-center text-5xl rounded-t-[10px]">
-              ​​​​​​​감사합니다!
-            </h1>
-            <div className="flex justify-center p-[5%]">
+            <h2 className="text-3xl font-semibold sm:text-4xl">감사합니다!</h2>
+            <div className="my-4">
               최대한 빠르게 연락드리겠습니다.
             </div>
             <button
-              onClick={showModal}
+              onClick={closeModal}
               className="border font-semibold  p-4 w-40 rounded-full hover:bg-black hover:text-white duration-300"
             >
               확인
@@ -137,7 +143,7 @@ const Contact = () => {
           </Modal>
         ) : null}
       </div>
-    </div>
+    </main>
   );
 };
 

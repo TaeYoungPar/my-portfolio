@@ -4,8 +4,8 @@ import { fadeIn } from "@/variants";
 import ActivityImg from "../components/Activity";
 const Activity = () => {
   return (
-    <div className="w-full h-screen">
-      <div className="text-center flex flex-col justify-center   xl:pt-40 xl:text-left h-full container mx-auto">
+    <main className="h-dvh overflow-y-auto scroll-pb-[var(--mobile-nav-height)] xl:scroll-pb-0">
+      <div className="container mx-auto flex min-h-full flex-col justify-center pt-28 pb-[var(--mobile-page-bottom)] text-center xl:pt-40 xl:pb-12 xl:text-left">
         <motion.h1
           variants={fadeIn("down", 0.2)}
           initial="hidden"
@@ -26,7 +26,7 @@ const Activity = () => {
               웅진씽크빅X유데미X인사이드아웃 앱/웹 개발자 인턴형 프로그램 수료
             </span>
             <p className="mb-4">2023.12 - 2024.02</p>
-            <ul className="list-disc ml-5 text-start w-full sm:w-[500px]  ">
+            <ul className="w-full max-w-[500px] list-disc pl-5 text-start">
               <li>스팩스페이스 기업 연계 프로젝트 진행</li>
               <li>Next.js, Pocketbase 자가 학습</li>
               <li>프로젝트 최우수팀 수상</li>
@@ -37,7 +37,7 @@ const Activity = () => {
               Software Engineering Frontend Bootcamp (코드스테이츠) 수료
             </span>
             <p className="mb-4">2023.04 - 2023.10</p>
-            <ul className="list-disc ml-5 text-start w-full sm:w-[500px] ">
+            <ul className="w-full max-w-[500px] list-disc pl-5 text-start">
               <li>
                 React, JavaScript, HTML5, CSS 기반 프론트엔드 프로그래밍 학습
               </li>
@@ -61,7 +61,7 @@ const Activity = () => {
       >
         <ActivityImg />
       </motion.div>
-    </div>
+    </main>
   );
 };
 
