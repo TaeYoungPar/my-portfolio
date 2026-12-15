@@ -6,8 +6,8 @@ export default function ProjectDetail({ project }: { project: (typeof projects)[
   const { title, summary, site, relatedLink, context, implementation, technologies, features } = project;
 
   return (
-    <main className="h-dvh overflow-y-auto">
-      <article className="mx-auto max-w-[800px] px-6 pt-28 pb-28 sm:px-8 xl:pt-36 xl:pb-16">
+    <main className="h-dvh overflow-y-auto scroll-pb-[var(--mobile-nav-height)] xl:scroll-pb-0">
+      <article className="mx-auto max-w-[800px] px-6 pt-28 pb-[var(--mobile-page-bottom)] sm:px-8 xl:pt-36 xl:pb-16">
         <h1 className="h2">{title}</h1>
         <p className="mb-6 max-w-prose text-base break-keep text-white/90 sm:text-lg">
           {summary}

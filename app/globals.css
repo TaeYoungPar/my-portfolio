@@ -4,6 +4,11 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --mobile-nav-height: calc(80px + env(safe-area-inset-bottom));
+  --mobile-page-bottom: calc(var(--mobile-nav-height) + 2rem);
+}
+
 .translate-z-0 {
   transform: translateZ(0px);
 }

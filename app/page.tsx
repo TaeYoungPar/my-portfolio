@@ -8,8 +8,8 @@ import { BsArrowRight } from "react-icons/bs";
 
 export default function Home() {
   return (
-    <main className="h-dvh overflow-y-auto">
-      <div className="mx-auto grid min-h-full max-w-[1140px] items-center gap-8 px-6 pt-28 pb-28 sm:px-10 xl:pb-12 xl:grid-cols-[1.1fr_0.9fr] xl:pt-32 xl:pr-20">
+    <main className="h-dvh overflow-y-auto scroll-pb-[var(--mobile-nav-height)] xl:scroll-pb-0">
+      <div className="mx-auto grid min-h-full max-w-[1140px] items-center gap-8 px-6 pt-28 pb-[var(--mobile-page-bottom)] sm:px-10 xl:pb-12 xl:grid-cols-[1.1fr_0.9fr] xl:pt-32 xl:pr-20">
         <motion.div variants={fadeIn("down", 0.2)} initial="hidden" animate="show" exit="hidden">
           <h1 className="mb-5 text-3xl leading-tight font-semibold tracking-tight break-keep sm:text-4xl xl:text-[42px]">
             안녕하세요 <br /> 언제나 즐겁게 즐길 줄 아는 <br />

@@ -33,13 +33,13 @@ const skills = [
 
 export default function Skills() {
   return (
-    <main className="h-dvh overflow-y-auto">
+    <main className="h-dvh overflow-y-auto scroll-pb-[var(--mobile-nav-height)] xl:scroll-pb-0">
       <motion.div
         variants={fadeIn("down", 0.2)}
         initial="hidden"
         animate="show"
         exit="hidden"
-        className="mx-auto max-w-[1000px] px-5 pt-28 pb-28 sm:px-8 xl:pt-36 xl:pb-12"
+        className="mx-auto max-w-[1000px] px-5 pt-28 pb-[var(--mobile-page-bottom)] sm:px-8 xl:pt-36 xl:pb-12"
       >
         <h1 className="h1">Skills</h1>
         <section className="mb-5 rounded-2xl border border-sky-200/35 bg-slate-950/35 p-5 sm:p-6">
