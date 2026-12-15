@@ -21,23 +21,18 @@ const ProjectGrid = () => {
         <Link
           key={href}
           href={href}
-          className="group relative flex aspect-[3/2] items-end overflow-hidden rounded-lg bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
+          className="group flex aspect-[3/2] flex-col overflow-hidden rounded-lg bg-slate-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
         >
-          <Image
-            src={image}
-            alt=""
-            fill
-            sizes="(min-width: 1280px) 300px, 45vw"
-            className={
-              containImage
-                ? "bg-[#f7edf9] object-contain px-2 pt-1 pb-12 sm:pt-2 sm:pb-14"
-                : "object-cover transition-transform duration-300 group-hover:scale-105"
-            }
-          />
-          {!containImage && (
-            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent" />
-          )}
-          <span className={`relative flex w-full items-center justify-between gap-2 p-3 text-sm font-semibold sm:text-base ${containImage ? "bg-slate-900 text-white" : ""}`}>
+          <div className={`relative min-h-0 flex-1 overflow-hidden ${containImage ? "bg-[#f7edf9]" : ""}`}>
+            <Image
+              src={image}
+              alt=""
+              fill
+              sizes="(min-width: 1280px) 300px, 45vw"
+              className={`${containImage ? "object-contain p-2" : "object-cover object-top"} motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105`}
+            />
+          </div>
+          <span className="flex shrink-0 items-center justify-between gap-2 px-3 py-2.5 text-sm font-semibold text-white sm:py-3 sm:text-base">
             {title}
             <BsArrowRight aria-hidden="true" className="shrink-0" />
           </span>
