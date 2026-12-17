@@ -31,8 +31,10 @@ export default function RootLayout({
       >
         <Nav />
         <Header />
-        <PageTransition />
-        {children}
+        <noscript>
+          <style>{"#page-content { visibility: visible; } .page-transition-overlay { display: none; }"}</style>
+        </noscript>
+        <PageTransition>{children}</PageTransition>
       </body>
     </html>
   );

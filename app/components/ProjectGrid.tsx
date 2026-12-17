@@ -6,7 +6,7 @@ import { projects } from "../project/projects";
 
 const ProjectGrid = () => {
   return (
-    <div className="grid grid-cols-1 gap-4 min-[360px]:grid-cols-2">
+    <div className="grid auto-rows-fr grid-cols-1 gap-4 min-[360px]:grid-cols-2">
       {projects.map(({ id, title, category, image, containImage }) => (
         <Link
           key={id}
