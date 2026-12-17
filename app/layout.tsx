@@ -2,6 +2,7 @@ import { Sora } from "next/font/google";
 import "./globals.css";
 import Nav from "./components/Nav";
 import Header from "./components/Header";
+import PageTransition from "./components/PageTransition";
 import Favicon from "../public/favicon.ico";
 
 const sora = Sora({
@@ -30,6 +31,7 @@ export default function RootLayout({
       >
         <Nav />
         <Header />
+        <PageTransition />
         {children}
       </body>
     </html>
