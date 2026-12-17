@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { usePathname } from "next/navigation";
+import { useState, type ReactNode } from "react";
 
 const layers = [
   { color: "bg-[#2b5876]", zIndex: "z-30", delay: 0.2 },
@@ -15,24 +16,47 @@ const variants = {
   exit: { x: ["0%", "100%"], width: ["0%", "100%"] },
 };
 
-export default function PageTransition() {
+export default function PageTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const [transition, setTransition] = useState({
+    pathname,
+    sequence: 0,
+    complete: false,
+  });
+
+  if (transition.pathname !== pathname) {
+    setTransition({ pathname, sequence: transition.sequence + 1, complete: false });
+  }
+
+  const { sequence, complete } = transition;
 
   return (
-    <AnimatePresence mode="wait">
-      <motion.div key={pathname} aria-hidden="true" className="motion-reduce:hidden">
-        {layers.map(({ color, zIndex, delay }) => (
-          <motion.div
-            key={color}
-            className={`pointer-events-none fixed inset-y-0 right-full ${color} ${zIndex}`}
-            variants={variants}
-            initial="initial"
-            animate="animate"
-            exit="exit"
-            transition={{ delay, duration: 0.6, ease: "easeInOut" }}
-          />
-        ))}
-      </motion.div>
-    </AnimatePresence>
+    <>
+      <AnimatePresence mode="wait">
+        <motion.div key={sequence} aria-hidden="true" className="page-transition-overlay motion-reduce:hidden">
+          {layers.map(({ color, zIndex, delay }, index) => (
+            <motion.div
+              key={color}
+              className={`pointer-events-none fixed inset-y-0 right-full ${color} ${zIndex}`}
+              variants={variants}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+              transition={{ delay, duration: 0.6, ease: "easeInOut" }}
+              onAnimationComplete={index === layers.length - 1 ? (animation) => {
+                if (animation === "animate") {
+                  setTransition((current) =>
+                    current.sequence === sequence ? { ...current, complete: true } : current,
+                  );
+                }
+              } : undefined}
+            />
+          ))}
+        </motion.div>
+      </AnimatePresence>
+      <div id="page-content" className={complete ? undefined : "invisible motion-reduce:visible"}>
+        {children}
+      </div>
+    </>
   );
 }
