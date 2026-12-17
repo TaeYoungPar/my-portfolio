@@ -1,4 +1,5 @@
 "use client";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -9,49 +10,43 @@ import {
   HiMiniBookOpen,
 } from "react-icons/hi2";
 
-export const navData = [
-  { name: "home", path: "/", icon: <HiHome /> },
-  { name: "skills", path: "/skill", icon: <HiRectangleGroup /> },
-  { name: "activity", path: "/activity", icon: <HiMiniBookOpen /> },
-  { name: "project", path: "/project", icon: <HiViewColumns /> },
-
-  {
-    name: "contact",
-    path: "/contact",
-    icon: <HiEnvelope />,
-  },
+const navItems = [
+  { label: "홈", path: "/", Icon: HiHome },
+  { label: "기술", path: "/skill", Icon: HiRectangleGroup },
+  { label: "활동", path: "/activity", Icon: HiMiniBookOpen },
+  { label: "프로젝트", path: "/project", Icon: HiViewColumns },
+  { label: "연락", path: "/contact", Icon: HiEnvelope },
 ];
 
-const Nav = () => {
+export default function Nav() {
   const pathname = usePathname();
-  return (
-    <nav className="flex flex-col items-center xl:justify-center gap-y-4 fixed h-max bottom-0 mt-auto xl:right-[2%] z-50 top-0 w-full xl:w-16 xl:max-w-md xl:h-screen">
-      <div className="flex w-full xl:flex-col items-center justify-between xl:justify-center gap-y-10 px-4 md:px-40 xl:px-0 h-[var(--mobile-nav-height)] pb-[env(safe-area-inset-bottom)] xl:h-max xl:py-8 bg-white/10 backdrop-blur-sm text-3xl xl:text-xl xl:rounded-full">
-        {navData.map((link, index) => {
-          return (
-            <Link
-              className={`${
-                link.path === pathname && "text-accent"
-              } relative flex items-center group hover:text-accent transition-all duration-300`}
-              href={link.path}
-              key={index}
-            >
-              <div className=" absolute pr-14 right-0 hidden xl:group-hover:flex">
-                <div className="bg-white relative flex text-primary items-center p-[6px] rounded-[3px]">
-                  <div className="text-[12px] leading-none font-semibold capitalize">
-                    {link.name}
-                  </div>
-                  <div className="border-solid border-l-white border-l-8 border-y-transparent border-y-[6px] border-r-0 absolute -right-2"></div>
-                </div>
-              </div>
 
-              <div>{link.icon}</div>
-            </Link>
+  return (
+    <nav
+      aria-label="주 메뉴"
+      className="fixed inset-x-0 bottom-0 z-50 flex justify-center xl:inset-y-0 xl:right-6 xl:left-auto xl:items-center"
+    >
+      <ul className="grid h-[var(--mobile-nav-height)] w-full max-w-none grid-cols-5 items-center gap-1 border-t border-white/20 bg-[#172736] px-2 pb-[env(safe-area-inset-bottom)] md:px-[12%] xl:h-auto xl:grid-cols-1 xl:rounded-xl xl:border xl:p-1.5">
+        {navItems.map(({ label, path, Icon }) => {
+          const isCurrentPage = pathname === path;
+          const isCurrentSection = isCurrentPage || pathname.startsWith(`${path}/`);
+
+          return (
+            <li key={path}>
+              <Link
+                href={path}
+                aria-current={isCurrentPage ? "page" : isCurrentSection ? "location" : undefined}
+                className={`flex min-h-12 flex-col items-center justify-center gap-1 rounded-lg px-1 py-1.5 text-[11px] leading-4 whitespace-nowrap transition-colors xl:min-w-14 ${
+                  isCurrentSection ? "bg-sky-100 font-semibold text-slate-950 hover:bg-white" : "font-medium text-white/85 hover:bg-white/10 hover:text-white"
+                }`}
+              >
+                <Icon aria-hidden="true" className="size-5" />
+                {label}
+              </Link>
+            </li>
           );
         })}
-      </div>
+      </ul>
     </nav>
   );
-};
-
-export default Nav;
+}

@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import scrollbar from "tailwind-scrollbar";
 
 const config: Config = {
   content: [
@@ -23,10 +24,10 @@ const config: Config = {
       colors: {
         primary: "#131424",
         secondary: "#393A47",
-        accent: "#F13024",
+        accent: "#BDE2ED",
       },
       backgroundImage: {
-        mainbg: "linear-gradient(to bottom,  #2b5876 , #4e4376 )",
+        mainbg: "linear-gradient(160deg, #24475c, #303047)",
         headerbg: "linear-gradient(to bottom,  #2b5876 , #2f5576 )",
         primaryGradient: "linear-gradient(to right, #3B82F5, #22c55e)",
       },
@@ -39,6 +40,6 @@ const config: Config = {
       },
     },
   },
-  plugins: [require("tailwind-scrollbar")],
+  plugins: [scrollbar],
 };
 export default config;

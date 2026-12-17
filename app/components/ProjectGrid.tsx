@@ -7,24 +7,27 @@ import { projects } from "../project/projects";
 const ProjectGrid = () => {
   return (
     <div className="grid grid-cols-1 gap-4 min-[360px]:grid-cols-2">
-      {projects.map(({ id, title, image, containImage }) => (
+      {projects.map(({ id, title, category, image, containImage }) => (
         <Link
           key={id}
           href={`/project/${id}`}
-          className="group flex aspect-[3/2] flex-col overflow-hidden rounded-lg bg-slate-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
+          className="group flex flex-col overflow-hidden rounded-lg bg-slate-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-100"
         >
-          <div className={`relative min-h-0 flex-1 overflow-hidden ${containImage ? "bg-[#f7edf9]" : ""}`}>
+          <div className={`relative aspect-[3/2] overflow-hidden ${containImage ? "bg-[#f7edf9]" : ""}`}>
             <Image
               src={image}
               alt=""
               fill
-              sizes="(min-width: 1280px) 300px, 45vw"
+              sizes="(min-width: 840px) 380px, (min-width: 360px) 45vw, 90vw"
               className={`${containImage ? "object-contain p-2" : "object-cover object-top"} motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105`}
             />
           </div>
-          <span className="flex shrink-0 items-center justify-between gap-2 px-3 py-2.5 text-sm font-semibold text-white sm:py-3 sm:text-base">
-            {title}
-            <BsArrowRight aria-hidden="true" className="shrink-0" />
+          <span className="flex flex-1 items-start justify-between gap-2 px-3 py-3 sm:px-4">
+            <span className="min-w-0">
+              <span className="block text-sm font-semibold text-white sm:text-base">{title}</span>
+              <span className="mt-0.5 block text-xs leading-5 break-keep text-white/75 sm:text-sm">{category}</span>
+            </span>
+            <BsArrowRight aria-hidden="true" className="mt-1 shrink-0" />
           </span>
         </Link>
       ))}
