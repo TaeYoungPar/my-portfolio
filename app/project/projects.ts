@@ -1,6 +1,7 @@
 type Project = {
   id: string;
   title: string;
+  category: string;
   image: string;
   containImage?: boolean;
   summary: string;
@@ -16,6 +17,7 @@ export const projects: readonly Project[] = [
   {
     id: "1",
     title: "반쪽그림",
+    category: "협동 그림 놀이",
     image: "/images/half-drawing-character.webp",
     containImage: true,
     summary: "서로의 그림을 전부 볼 수 없는 상태에서 두 사람이 반씩 그려 한 장을 완성하는 웹 그림 놀이입니다.",
@@ -45,6 +47,7 @@ export const projects: readonly Project[] = [
   {
     id: "2",
     title: "쇼츠메이커",
+    category: "AI 영상 스토리 생성",
     image: "/images/thumb.png",
     summary: "키워드, 장르, 분위기를 선택하면 AI가 짧은 영상 스토리와 내레이션 초안을 생성하는 서비스입니다.",
     site: "https://storymaker-iota.vercel.app/",
@@ -73,6 +76,7 @@ export const projects: readonly Project[] = [
   {
     id: "3",
     title: "FITFOLIO",
+    category: "운동 센터 검색과 커뮤니티",
     image: "/images/fit.PNG",
     summary: "운동 센터의 가격과 시설 정보를 찾아보고 운동 경험을 공유하는 플랫폼입니다.",
     site: "http://fitfolio1.s3-website.ap-northeast-2.amazonaws.com/",
@@ -100,6 +104,7 @@ export const projects: readonly Project[] = [
   {
     id: "4",
     title: "SFACLOG",
+    category: "개발자 글·프로젝트 공유",
     image: "/images/sfac.PNG",
     summary: "개발자가 글을 쓰고 프로젝트를 공유하며 포트폴리오를 관리할 수 있는 커뮤니티입니다.",
     site: "https://sfaclog-web.vercel.app/main",

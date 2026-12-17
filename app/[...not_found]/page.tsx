@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export default function MissingPage() {
   return (
@@ -11,6 +12,9 @@ export default function MissingPage() {
           height={200}
         />
         <h1 className="h1 mb-0">해당 페이지를 찾을 수 없습니다.</h1>
+        <Link href="/" className="mt-5 inline-flex min-h-12 items-center rounded-xl bg-sky-100 px-5 font-semibold text-slate-950 hover:bg-white">
+          홈으로 돌아가기
+        </Link>
       </div>
     </main>
   );

@@ -1,13 +1,18 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { projects } from "./projects";
 import { BsArrowLeft, BsArrowUpRight } from "react-icons/bs";
 
 export default function ProjectDetail({ project }: { project: (typeof projects)[number] }) {
-  const { title, summary, site, relatedLink, context, implementation, technologies, features } = project;
+  const { title, image, containImage, summary, site, relatedLink, context, implementation, technologies, features } = project;
 
   return (
     <main className="h-dvh overflow-y-auto scroll-pb-[var(--mobile-nav-height)] xl:scroll-pb-0">
       <article className="mx-auto max-w-[800px] px-6 pt-28 pb-[var(--mobile-page-bottom)] sm:px-8 xl:pt-36 xl:pb-16">
+        <Link href="/project" className="mb-3 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-sky-100 hover:underline">
+          <BsArrowLeft aria-hidden="true" />
+          프로젝트 목록
+        </Link>
         <h1 className="h2">{title}</h1>
         <p className="mb-6 max-w-prose text-base break-keep text-white/90 sm:text-lg">
           {summary}
@@ -30,7 +35,7 @@ export default function ProjectDetail({ project }: { project: (typeof projects)[
           )}
         </div>
 
-        <section className="rounded-2xl border border-sky-200/30 bg-slate-950/30 p-5 sm:p-6">
+        <section className="border-t border-white/25 pt-6">
           <h2 className="text-xl font-semibold">담당 및 구현</h2>
           {context && <p className="mt-1 text-sm text-sky-100">{context}</p>}
           <ul className="mt-3 list-disc space-y-2 pl-5 text-white/90">
@@ -45,11 +50,21 @@ export default function ProjectDetail({ project }: { project: (typeof projects)[
           </ul>
         </section>
 
+        <div className={`relative mt-8 aspect-[3/2] max-w-[420px] overflow-hidden rounded-lg ${containImage ? "bg-[#f7edf9]" : ""}`}>
+          <Image
+            src={image}
+            alt={containImage ? "반쪽그림 고양이 캐릭터" : `${title} 서비스 화면`}
+            fill
+            sizes="(min-width: 480px) 420px, 90vw"
+            className={containImage ? "object-contain p-3" : "object-cover object-top"}
+          />
+        </div>
+
         <section className="mt-8">
           <h2 className="mb-4 text-xl font-semibold">주요 기능</h2>
-          <ul className="space-y-4">
+          <ul className="divide-y divide-white/20">
             {features.map(({ title, description }) => (
-              <li key={title} className="border-l-2 border-sky-200/35 pl-4">
+              <li key={title} className="py-4 first:pt-0">
                 <h3 className="font-semibold">{title}</h3>
                 <p className="mt-1 text-white/85">{description}</p>
               </li>
@@ -57,13 +72,6 @@ export default function ProjectDetail({ project }: { project: (typeof projects)[
           </ul>
         </section>
 
-        <Link
-          href="/project"
-          className="btn mt-8 inline-flex items-center gap-2 rounded-full border border-white/50 px-6 transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-100"
-        >
-          <BsArrowLeft aria-hidden="true" />
-          프로젝트 목록
-        </Link>
       </article>
     </main>
   );
