@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { usePathname } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import { useCallback, useState, type ReactNode } from "react";
 
 const layers = [
   { color: "bg-[#2b5876]", zIndex: "z-30", delay: 0.2 },
@@ -21,20 +21,35 @@ export default function PageTransition({ children }: { children: ReactNode }) {
   const [transition, setTransition] = useState({
     pathname,
     sequence: 0,
-    complete: false,
+    contentReady: false,
   });
 
   if (transition.pathname !== pathname) {
-    setTransition({ pathname, sequence: transition.sequence + 1, complete: false });
+    setTransition({ pathname, sequence: transition.sequence + 1, contentReady: false });
   }
 
-  const { sequence, complete } = transition;
+  const { sequence, contentReady } = transition;
+  // In wait mode the incoming overlay mounts fully covered, after the old one exits.
+  const revealBehindOverlay = useCallback((overlay: HTMLDivElement | null) => {
+    if (overlay) {
+      setTransition((current) =>
+        current.sequence === sequence && !current.contentReady
+          ? { ...current, contentReady: true }
+          : current,
+      );
+    }
+  }, [sequence]);
 
   return (
     <>
       <AnimatePresence mode="wait">
-        <motion.div key={sequence} aria-hidden="true" className="page-transition-overlay motion-reduce:hidden">
-          {layers.map(({ color, zIndex, delay }, index) => (
+        <motion.div
+          key={sequence}
+          ref={revealBehindOverlay}
+          aria-hidden="true"
+          className="page-transition-overlay motion-reduce:hidden"
+        >
+          {layers.map(({ color, zIndex, delay }) => (
             <motion.div
               key={color}
               className={`pointer-events-none fixed inset-y-0 right-full ${color} ${zIndex}`}
@@ -43,18 +58,11 @@ export default function PageTransition({ children }: { children: ReactNode }) {
               animate="animate"
               exit="exit"
               transition={{ delay, duration: 0.6, ease: "easeInOut" }}
-              onAnimationComplete={index === layers.length - 1 ? (animation) => {
-                if (animation === "animate") {
-                  setTransition((current) =>
-                    current.sequence === sequence ? { ...current, complete: true } : current,
-                  );
-                }
-              } : undefined}
             />
           ))}
         </motion.div>
       </AnimatePresence>
-      <div id="page-content" className={complete ? undefined : "invisible motion-reduce:visible"}>
+      <div id="page-content" className={contentReady ? undefined : "invisible motion-reduce:visible"}>
         {children}
       </div>
     </>
